@@ -78,7 +78,14 @@ def site_info():
     return {'all_words': WORDS, 'static_site': app.config['STATIC_SITE']}
 
 
+# Opening the site lands on a random word; the full list lives at /words/.
 @app.route('/')
+def home():
+    return render_template('home.html')
+
+
+@app.route('/words')
+@app.route('/words/')
 def index():
     letters = [(k, list(g)) for k, g in groupby(WORDS, key=lambda w: w[0].upper())]
     return render_template('index.html', letters=letters)

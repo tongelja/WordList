@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="intro">
+  <p>Opening a random word… or browse <a href="{{ url_for('index') }}">all {{ all_words|length }} words</a>.</p>
+</section>
+<script>
+  // Go straight to a random word from the list. replace() keeps this page out
+  // of the history, so Back doesn't bounce to yet another random word.
+  // loadWords() is defined by the script at the end of the page.
+  document.addEventListener('DOMContentLoaded', () => loadWords()
+    .then(list => { if (list.length) location.replace(list[Math.floor(Math.random() * list.length)].url); })
+    .catch(() => location.replace('{{ url_for('index') }}')));
+</script>
+{% endblock %}
